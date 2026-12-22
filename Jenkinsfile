@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -33,6 +34,16 @@ pipeline {
             }
         }
 
+        stage('SonarQube Analysis') {
+            steps {
+                dir('backend') {
+                    withSonarQubeEnv('SonarQube') {
+                        sh './mvnw -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=4actuariat-rahmouni -Dsonar.projectName=4ActuariatRahmouni'
+                    }
+                }
+            }
+        }
+
         stage('Package') {
             steps {
                 dir('backend') {
@@ -43,3 +54,4 @@ pipeline {
         }
     }
 }
+
