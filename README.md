@@ -122,7 +122,7 @@ L'application s'ouvre automatiquement sur **http://localhost:4200**
 | GET | `/entreprise/all` | Lister toutes les entreprises |
 | GET | `/entreprise/get/{id}` | Obtenir une entreprise par ID |
 | POST | `/entreprise/add` | Ajouter une entreprise |
-| PUT | `/entreprise/update` | Modifier une entreprise |
+| PUT | `/entreprise/update/{id}` | Modifier une entreprise |
 | DELETE | `/entreprise/delete/{id}` | Supprimer une entreprise |
 
 ### Equipe — `/equipe`
@@ -131,7 +131,7 @@ L'application s'ouvre automatiquement sur **http://localhost:4200**
 | GET | `/equipe/all` | Lister toutes les équipes |
 | GET | `/equipe/get/{id}` | Obtenir une équipe par ID |
 | POST | `/equipe/add` | Ajouter une équipe |
-| PUT | `/equipe/update` | Modifier une équipe |
+| PUT | `/equipe/update/{id}` | Modifier une équipe |
 | DELETE | `/equipe/delete/{id}` | Supprimer une équipe |
 | PUT | `/equipe/assign-entreprise/{equipeId}/{entrepriseId}` | Affecter une équipe à une entreprise |
 | PUT | `/equipe/assign-projet/{equipeId}/{projetId}` | Affecter une équipe à un projet |
@@ -142,18 +142,19 @@ L'application s'ouvre automatiquement sur **http://localhost:4200**
 | GET | `/projet/all` | Lister tous les projets |
 | GET | `/projet/get/{id}` | Obtenir un projet par ID |
 | POST | `/projet/add` | Ajouter un projet |
-| PUT | `/projet/update` | Modifier un projet |
+| PUT | `/projet/update/{id}` | Modifier un projet |
 | DELETE | `/projet/delete/{id}` | Supprimer un projet |
 
 ### Projet Détaillé — `/projet-detaille`
 | Méthode | URL | Description |
 |---|---|---|
 | GET | `/projet-detaille/all` | Lister tous les projets détaillés |
-| GET | `/projet-detaille/get/{id}` | Obtenir un projet d��taillé par ID |
+| GET | `/projet-detaille/get/{id}` | Obtenir un projet détaillé par ID |
 | POST | `/projet-detaille/add` | Ajouter un projet détaillé |
-| PUT | `/projet-detaille/update` | Modifier un projet détaillé |
+| PUT | `/projet-detaille/update/{id}` | Modifier un projet détaillé |
 | DELETE | `/projet-detaille/delete/{id}` | Supprimer un projet détaillé |
-| PUT | `/projet-detaille/assign-projet/{pdId}/{projetId}` | Affecter à un projet |
+| GET | `/projet-detaille/by-projet/{projetId}` | Lister les détails d'un projet |
+| PUT | `/projet-detaille/assign-projet/{projetDetailleId}/{projetId}` | Affecter à un projet |
 
 ---
 

@@ -1,4 +1,3 @@
-
 package tn.esprit.backend.controller;
 
 import org.junit.jupiter.api.Test;
@@ -6,6 +5,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import tn.esprit.backend.dto.ProjetDetailleRequestDTO;
 import tn.esprit.backend.entity.ProjetDetaille;
 import tn.esprit.backend.service.IProjetDetailleService;
 
@@ -25,30 +25,44 @@ class ProjetDetailleControllerTest {
 
     @Test
     void testAddProjetDetaille() {
-        ProjetDetaille projet = new ProjetDetaille();
-        when(projetDetailleService.addProjetDetaille(projet)).thenReturn(projet);
+        ProjetDetailleRequestDTO dto = new ProjetDetailleRequestDTO();
+        dto.setDescription("Projet de test");
+        dto.setTechnologie("Java");
+        dto.setCoutProvisoire(1500.0);
 
-        ProjetDetaille result = projetDetailleController.addProjetDetaille(projet);
+        when(projetDetailleService.addProjetDetaille(any(ProjetDetaille.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
 
-        assertEquals(projet, result);
-        verify(projetDetailleService).addProjetDetaille(projet);
+        ProjetDetaille result = projetDetailleController.addProjetDetaille(dto);
+
+        assertEquals("Projet de test", result.getDescription());
+        assertEquals("Java", result.getTechnologie());
+        assertEquals(1500.0, result.getCoutProvisoire());
+        verify(projetDetailleService).addProjetDetaille(any(ProjetDetaille.class));
     }
 
     @Test
     void testUpdateProjetDetaille() {
-        ProjetDetaille projet = new ProjetDetaille();
-        when(projetDetailleService.updateProjetDetaille(projet)).thenReturn(projet);
+        ProjetDetailleRequestDTO dto = new ProjetDetailleRequestDTO();
+        dto.setDescription("Projet modifié");
+        dto.setTechnologie("Spring Boot");
+        dto.setCoutProvisoire(2000.0);
 
-        ProjetDetaille result = projetDetailleController.updateProjetDetaille(projet);
+        when(projetDetailleService.updateProjetDetaille(any(ProjetDetaille.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
 
-        assertEquals(projet, result);
-        verify(projetDetailleService).updateProjetDetaille(projet);
+        ProjetDetaille result = projetDetailleController.updateProjetDetaille(1L, dto);
+
+        assertEquals(1L, result.getId());
+        assertEquals("Projet modifié", result.getDescription());
+        assertEquals("Spring Boot", result.getTechnologie());
+        assertEquals(2000.0, result.getCoutProvisoire());
+        verify(projetDetailleService).updateProjetDetaille(any(ProjetDetaille.class));
     }
 
     @Test
     void testDeleteProjetDetaille() {
         projetDetailleController.deleteProjetDetaille(1L);
-
         verify(projetDetailleService).deleteProjetDetaille(1L);
     }
 

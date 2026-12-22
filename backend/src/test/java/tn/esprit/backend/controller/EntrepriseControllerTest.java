@@ -1,4 +1,3 @@
-
 package tn.esprit.backend.controller;
 
 import org.junit.jupiter.api.Test;
@@ -6,6 +5,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import tn.esprit.backend.dto.EntrepriseRequestDTO;
 import tn.esprit.backend.entity.Entreprise;
 import tn.esprit.backend.service.IEntrepriseService;
 
@@ -25,30 +25,40 @@ class EntrepriseControllerTest {
 
     @Test
     void testAddEntreprise() {
-        Entreprise entreprise = new Entreprise();
-        when(entrepriseService.addEntreprise(entreprise)).thenReturn(entreprise);
+        EntrepriseRequestDTO dto = new EntrepriseRequestDTO();
+        dto.setNom("Entreprise Test");
+        dto.setAdresse("Tunis");
 
-        Entreprise result = entrepriseController.addEntreprise(entreprise);
+        when(entrepriseService.addEntreprise(any(Entreprise.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
 
-        assertEquals(entreprise, result);
-        verify(entrepriseService).addEntreprise(entreprise);
+        Entreprise result = entrepriseController.addEntreprise(dto);
+
+        assertEquals("Entreprise Test", result.getNom());
+        assertEquals("Tunis", result.getAdresse());
+        verify(entrepriseService).addEntreprise(any(Entreprise.class));
     }
 
     @Test
     void testUpdateEntreprise() {
-        Entreprise entreprise = new Entreprise();
-        when(entrepriseService.updateEntreprise(entreprise)).thenReturn(entreprise);
+        EntrepriseRequestDTO dto = new EntrepriseRequestDTO();
+        dto.setNom("Entreprise Modifiée");
+        dto.setAdresse("Sousse");
 
-        Entreprise result = entrepriseController.updateEntreprise(entreprise);
+        when(entrepriseService.updateEntreprise(any(Entreprise.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
 
-        assertEquals(entreprise, result);
-        verify(entrepriseService).updateEntreprise(entreprise);
+        Entreprise result = entrepriseController.updateEntreprise(1L, dto);
+
+        assertEquals(1L, result.getId());
+        assertEquals("Entreprise Modifiée", result.getNom());
+        assertEquals("Sousse", result.getAdresse());
+        verify(entrepriseService).updateEntreprise(any(Entreprise.class));
     }
 
     @Test
     void testDeleteEntreprise() {
         entrepriseController.deleteEntreprise(1L);
-
         verify(entrepriseService).deleteEntreprise(1L);
     }
 

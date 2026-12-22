@@ -1,4 +1,3 @@
-
 package tn.esprit.backend.controller;
 
 import org.junit.jupiter.api.Test;
@@ -6,6 +5,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import tn.esprit.backend.dto.EquipeRequestDTO;
 import tn.esprit.backend.entity.Equipe;
 import tn.esprit.backend.service.IEquipeService;
 
@@ -25,30 +25,40 @@ class EquipeControllerTest {
 
     @Test
     void testAddEquipe() {
-        Equipe equipe = new Equipe();
-        when(equipeService.addEquipe(equipe)).thenReturn(equipe);
+        EquipeRequestDTO dto = new EquipeRequestDTO();
+        dto.setNom("Equipe Test");
+        dto.setSpecialite("Informatique");
 
-        Equipe result = equipeController.addEquipe(equipe);
+        when(equipeService.addEquipe(any(Equipe.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
 
-        assertEquals(equipe, result);
-        verify(equipeService).addEquipe(equipe);
+        Equipe result = equipeController.addEquipe(dto);
+
+        assertEquals("Equipe Test", result.getNom());
+        assertEquals("Informatique", result.getSpecialite());
+        verify(equipeService).addEquipe(any(Equipe.class));
     }
 
     @Test
     void testUpdateEquipe() {
-        Equipe equipe = new Equipe();
-        when(equipeService.updateEquipe(equipe)).thenReturn(equipe);
+        EquipeRequestDTO dto = new EquipeRequestDTO();
+        dto.setNom("Equipe Modifiée");
+        dto.setSpecialite("Finance");
 
-        Equipe result = equipeController.updateEquipe(equipe);
+        when(equipeService.updateEquipe(any(Equipe.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
 
-        assertEquals(equipe, result);
-        verify(equipeService).updateEquipe(equipe);
+        Equipe result = equipeController.updateEquipe(1L, dto);
+
+        assertEquals(1L, result.getId());
+        assertEquals("Equipe Modifiée", result.getNom());
+        assertEquals("Finance", result.getSpecialite());
+        verify(equipeService).updateEquipe(any(Equipe.class));
     }
 
     @Test
     void testDeleteEquipe() {
         equipeController.deleteEquipe(1L);
-
         verify(equipeService).deleteEquipe(1L);
     }
 

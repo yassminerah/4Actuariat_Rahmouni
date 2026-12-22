@@ -2,6 +2,7 @@ package tn.esprit.backend.controller;
 
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.backend.dto.EquipeRequestDTO;
 import tn.esprit.backend.entity.Equipe;
 import tn.esprit.backend.service.IEquipeService;
 
@@ -10,18 +11,26 @@ import java.util.List;
 @RestController
 @RequestMapping("/equipe")
 @AllArgsConstructor
-@CrossOrigin("*")
 public class EquipeController {
 
     IEquipeService equipeService;
 
     @PostMapping("/add")
-    public Equipe addEquipe(@RequestBody Equipe equipe) {
+    public Equipe addEquipe(@RequestBody EquipeRequestDTO dto) {
+        Equipe equipe = new Equipe();
+        equipe.setNom(dto.getNom());
+        equipe.setSpecialite(dto.getSpecialite());
         return equipeService.addEquipe(equipe);
     }
 
-    @PutMapping("/update")
-    public Equipe updateEquipe(@RequestBody Equipe equipe) {
+    @PutMapping("/update/{id}")
+    public Equipe updateEquipe(
+            @PathVariable Long id,
+            @RequestBody EquipeRequestDTO dto) {
+        Equipe equipe = new Equipe();
+        equipe.setId(id);
+        equipe.setNom(dto.getNom());
+        equipe.setSpecialite(dto.getSpecialite());
         return equipeService.updateEquipe(equipe);
     }
 
@@ -46,12 +55,16 @@ public class EquipeController {
     }
 
     @PutMapping("/assign-entreprise/{equipeId}/{entrepriseId}")
-    public Equipe assignEquipeToEntreprise(@PathVariable Long equipeId, @PathVariable Long entrepriseId) {
+    public Equipe assignEquipeToEntreprise(
+            @PathVariable Long equipeId,
+            @PathVariable Long entrepriseId) {
         return equipeService.assignEquipeToEntreprise(equipeId, entrepriseId);
     }
 
     @PutMapping("/assign-projet/{equipeId}/{projetId}")
-    public Equipe assignEquipeToProjet(@PathVariable Long equipeId, @PathVariable Long projetId) {
+    public Equipe assignEquipeToProjet(
+            @PathVariable Long equipeId,
+            @PathVariable Long projetId) {
         return equipeService.assignEquipeToProjet(equipeId, projetId);
     }
 }

@@ -1,4 +1,3 @@
-
 package tn.esprit.backend.controller;
 
 import org.junit.jupiter.api.Test;
@@ -6,6 +5,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import tn.esprit.backend.dto.ProjetRequestDTO;
 import tn.esprit.backend.entity.Projet;
 import tn.esprit.backend.service.IProjetService;
 
@@ -25,30 +25,36 @@ class ProjetControllerTest {
 
     @Test
     void testAddProjet() {
-        Projet projet = new Projet();
-        when(projetService.addProjet(projet)).thenReturn(projet);
+        ProjetRequestDTO dto = new ProjetRequestDTO();
+        dto.setSujet("Projet Test");
 
-        Projet result = projetController.addProjet(projet);
+        when(projetService.addProjet(any(Projet.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
 
-        assertEquals(projet, result);
-        verify(projetService).addProjet(projet);
+        Projet result = projetController.addProjet(dto);
+
+        assertEquals("Projet Test", result.getSujet());
+        verify(projetService).addProjet(any(Projet.class));
     }
 
     @Test
     void testUpdateProjet() {
-        Projet projet = new Projet();
-        when(projetService.updateProjet(projet)).thenReturn(projet);
+        ProjetRequestDTO dto = new ProjetRequestDTO();
+        dto.setSujet("Projet Modifié");
 
-        Projet result = projetController.updateProjet(projet);
+        when(projetService.updateProjet(any(Projet.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
 
-        assertEquals(projet, result);
-        verify(projetService).updateProjet(projet);
+        Projet result = projetController.updateProjet(1L, dto);
+
+        assertEquals(1L, result.getId());
+        assertEquals("Projet Modifié", result.getSujet());
+        verify(projetService).updateProjet(any(Projet.class));
     }
 
     @Test
     void testDeleteProjet() {
         projetController.deleteProjet(1L);
-
         verify(projetService).deleteProjet(1L);
     }
 
@@ -74,4 +80,3 @@ class ProjetControllerTest {
         verify(projetService).getAllProjets();
     }
 }
-
