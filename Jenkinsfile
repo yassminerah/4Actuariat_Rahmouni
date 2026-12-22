@@ -24,7 +24,7 @@ pipeline {
         stage('Tests') {
             steps {
                 dir('backend') {
-                    sh './mvnw -B test'
+                    sh './mvnw -B verify'
                 }
             }
             post {
@@ -38,7 +38,7 @@ pipeline {
             steps {
                 dir('backend') {
                     withSonarQubeEnv('SonarQube') {
-                        sh './mvnw -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=4actuariat-rahmouni -Dsonar.projectName=4ActuariatRahmouni'
+                        sh './mvnw -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=4actuariat-rahmouni -Dsonar.projectName=4ActuariatRahmouni -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml'
                     }
                 }
             }
