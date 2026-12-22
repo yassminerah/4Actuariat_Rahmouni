@@ -36,11 +36,13 @@ export class EntreprisesComponent implements OnInit {
   }
 
   save() {
-    const obs = this.editMode()
-      ? this.service.update(this.current())
-      : this.service.add(this.current());
-    obs.subscribe(() => { this.load(); this.cancel(); });
-  }
+
+  const obs = this.editMode()
+    ? this.service.update(this.current())
+    : this.service.add(this.current());
+
+  obs.subscribe(() => { this.load(); this.cancel(); });
+}
 
   delete(id: number) {
     if (confirm('Supprimer cette entreprise ?'))

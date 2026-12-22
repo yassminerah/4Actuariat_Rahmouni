@@ -5,12 +5,14 @@ import { Equipe } from '../models/equipe.model';
 @Injectable({ providedIn: 'root' })
 export class EquipeService {
   private http = inject(HttpClient);
-  private api = 'http://localhost:8080/equipe';
+  private api = 'http://192.168.33.10:8081/equipe';
 
   getAll()              { return this.http.get<Equipe[]>(`${this.api}/all`); }
   getById(id: number)   { return this.http.get<Equipe>(`${this.api}/get/${id}`); }
   add(e: Equipe)        { return this.http.post<Equipe>(`${this.api}/add`, e); }
-  update(e: Equipe)     { return this.http.put<Equipe>(`${this.api}/update`, e); }
+update(e: Equipe) {
+  return this.http.put<Equipe>(`${this.api}/update/${e.id}`, e);
+}
   delete(id: number)    { return this.http.delete<void>(`${this.api}/delete/${id}`); }
   assignToEntreprise(equipeId: number, entrepriseId: number) {
     return this.http.put<Equipe>(`${this.api}/assign-entreprise/${equipeId}/${entrepriseId}`, {});
