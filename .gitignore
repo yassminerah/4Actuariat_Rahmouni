@@ -2,3 +2,11 @@ node_modules/
 target/
 dist/
 .angular/
+
+# Kubernetes secrets and temporary files
+k8s/backend-secret.yaml
+k8s/*.bak
+
+# Minikube binary
+minikube-linux-amd64
+k8s/*.before-secret
