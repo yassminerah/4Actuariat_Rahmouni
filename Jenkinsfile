@@ -115,5 +115,36 @@ pipeline {
                 '''
             }
         }
+
+    }
+
+    post {
+        success {
+            emailext(
+                to: 'yassminerahmouni44@gmail.com',
+                subject: "SUCCESS: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                body: """Le pipeline Jenkins a terminé avec succès.
+
+Projet : ${env.JOB_NAME}
+Build : #${env.BUILD_NUMBER}
+Résultat : SUCCESS
+
+Consulter le build : ${env.BUILD_URL}"""
+            )
+        }
+
+        failure {
+            emailext(
+                to: 'yassminerahmouni44@gmail.com',
+                subject: "FAILURE: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                body: """Le pipeline Jenkins a échoué.
+
+Projet : ${env.JOB_NAME}
+Build : #${env.BUILD_NUMBER}
+Résultat : FAILURE
+
+Consulter les logs : ${env.BUILD_URL}"""
+            )
+        }
     }
 }
