@@ -1,0 +1,39 @@
+---
+- name: Vérifier si Nginx est déjà installé
+  ansible.builtin.command:
+    cmd: docker exec terraform-ansible-demo apk info -e nginx
+  register: nginx_check
+  failed_when: false
+  changed_when: false
+
+- name: Installer Nginx dans le conteneur Alpine
+  ansible.builtin.command:
+    cmd: docker exec terraform-ansible-demo apk add --no-cache nginx
+  when: nginx_check.rc != 0
+
+- name: Vérifier et créer la page d'accueil
+  ansible.builtin.command:
+    cmd: >-
+      docker exec terraform-ansible-demo sh -c
+      "printf '%s\n' '<h1>Nginx configure par Ansible et Terraform</h1>' > /tmp/index.html &&
+      if ! cmp -s /tmp/index.html /var/lib/nginx/html/index.html; then
+      cp /tmp/index.html /var/lib/nginx/html/index.html &&
+      echo changed; fi"
+  register: page_result
+  changed_when: "'changed' in page_result.stdout"
+
+- name: Vérifier et configurer le site Nginx
+  ansible.builtin.command:
+    cmd: >-
+      docker exec terraform-ansible-demo sh -c
+      "printf '%s\n' 'server {' 'listen 80 default_server;' 'root /var/lib/nginx/html;' 'index index.html;' 'location / {' 'try_files $uri $uri/ =404;' '}' '}' > /tmp/default.conf &&
+      if ! cmp -s /tmp/default.conf /etc/nginx/http.d/default.conf; then
+      cp /tmp/default.conf /etc/nginx/http.d/default.conf &&
+      echo changed; fi"
+  register: config_result
+  changed_when: "'changed' in config_result.stdout"
+
+- name: Recharger Nginx si nécessaire
+  ansible.builtin.command:
+    cmd: docker exec terraform-ansible-demo nginx -s reload
+  when: page_result.changed or config_result.changed

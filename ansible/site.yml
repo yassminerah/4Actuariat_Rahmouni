@@ -1,0 +1,8 @@
+---
+- name: Configurer Nginx dans le conteneur Docker
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  roles:
+    - nginx_setup

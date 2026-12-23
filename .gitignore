@@ -10,3 +10,17 @@ k8s/*.bak
 # Minikube binary
 minikube-linux-amd64
 k8s/*.before-secret
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+terraform.tfvars
+*.tfplan
+
+# Monitoring configuration (contains credentials/settings)
+grafana-values.yaml
+prometheus-values.yaml
+
+# Temporary backup
+Jenkinsfile.bak
