@@ -103,5 +103,17 @@ pipeline {
                 '''
             }
         }
+
+        stage('Monitoring') {
+            steps {
+                sh '''
+                    sudo /usr/local/bin/minikube-kubectl-jenkins get deployments -n monitoring
+
+                    sudo /usr/local/bin/minikube-kubectl-jenkins wait --for=condition=Ready pod --all -n monitoring --timeout=120s
+
+                    sudo /usr/local/bin/minikube-kubectl-jenkins get pods -n monitoring
+                '''
+            }
+        }
     }
 }
