@@ -92,36 +92,15 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                withCredentials([
-                    string(
-                        credentialsId: 'mysql-db-password',
-                        variable: 'DB_PASSWORD'
-                    )
-                ]) {
-                    sh '''
-                        docker pull yassrahmouni/actuariat-backend:latest
-                        docker pull yassrahmouni/actuariat-frontend:latest
+                sh '''
+                    sudo /usr/local/bin/minikube-kubectl-jenkins rollout restart deployment/backend -n devops
+                    sudo /usr/local/bin/minikube-kubectl-jenkins rollout restart deployment/frontend -n devops
 
-                        docker rm -f actuariat-backend || true
-                        docker rm -f actuariat-frontend || true
+                    sudo /usr/local/bin/minikube-kubectl-jenkins rollout status deployment/backend -n devops --timeout=180s
+                    sudo /usr/local/bin/minikube-kubectl-jenkins rollout status deployment/frontend -n devops --timeout=180s
 
-                        docker run -d \
-                            --name actuariat-backend \
-                            --network actuariat-network \
-                            -p 8081:8080 \
-                            -e DB_HOST=mysql-dev \
-                            -e DB_PORT=3306 \
-                            -e DB_NAME=test_db \
-                            -e DB_USER=root \
-                            -e DB_PASSWORD="$DB_PASSWORD" \
-                            yassrahmouni/actuariat-backend:latest
-
-                        docker run -d \
-                            --name actuariat-frontend \
-                            -p 4200:80 \
-                            yassrahmouni/actuariat-frontend:latest
-                    '''
-                }
+                    sudo /usr/local/bin/minikube-kubectl-jenkins get pods -n devops
+                '''
             }
         }
     }
